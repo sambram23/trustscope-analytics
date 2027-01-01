@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: trustscope
+      POSTGRES_USER: trustscope
+      POSTGRES_PASSWORD: local_demo_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - trustscope_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trustscope -d trustscope"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  trustscope_data:

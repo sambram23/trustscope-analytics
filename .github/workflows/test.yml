@@ -1,0 +1,32 @@
+name: Test SQL and data pipeline
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: trustscope_test
+          POSTGRES_USER: trustscope
+          POSTGRES_PASSWORD: test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U trustscope -d trustscope_test"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      TEST_POSTGRES_URL: postgresql://trustscope:test_password@localhost:5432/trustscope_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python generate.py
+      - run: python etl.py --database-url "$TEST_POSTGRES_URL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etl-quality-report
+          path: reports/etl_report.json

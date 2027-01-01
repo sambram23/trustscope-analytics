@@ -1,0 +1,12 @@
+TrustScope verification — 2027-01-01
+Data: synthetic, seed 42, fixed UTC snapshot 2026-12-31
+ETL: 15002 input records; 15000 accepted, 2 rejected
+SQLite: 15000 cases, 14820 reviews, 3198 audits, 2078 appeals
+Automated tests: 8 passed; 4 PostgreSQL client tests skipped (no live database socket).
+Streamlit AppTest: initial dashboard displayed and policy filter produced a smaller cohort.
+PostgreSQL 16.2 standalone verification: schema, relational inserts from Python-transformed records,
+case_facts view, KPI aggregate and five SQL examples executed without ERROR/FATAL/PANIC.
+PostgreSQL KPI: 15000 reports; 14820 reviewed; 180 backlog; 31 overdue;
+81.6667% review SLA; 3198 audits; 89.3996% agreement; 1993 resolved appeals; 10.9383% reversal.
+These match SQLite at the displayed precision. PostgreSQL server connection and GitHub Actions
+workflow execution have not been verified. All metrics refer only to synthetic data.
