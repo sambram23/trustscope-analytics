@@ -138,7 +138,7 @@ python -m pytest -q
 
 SQLite is used for local, portable integration tests. To also run the PostgreSQL integration tests, set `TEST_POSTGRES_URL` to an **isolated test database** (the tests replace the four project tables), then run pytest again. The included GitHub Actions workflow defines a PostgreSQL service, runs tests and uploads an ETL quality report when pushed to a repository.
 
-Local verification: SQLite ETL and SQL integration tests passed, and Streamlit's AppTest rendered the dashboard and changed policy filters correctly. The real PostgreSQL engine was also run in standalone mode: schema, joined view, all 15,000 validated records and the SQL examples executed without errors; key results matched SQLite. Client/server PostgreSQL connection tests remain unverified because the local sandbox cannot open a database socket. The supplied GitHub Actions workflow has not yet run on GitHub.
+Local verification: SQLite ETL and SQL integration tests passed, and Streamlit's AppTest rendered the dashboard and changed policy filters correctly. The real PostgreSQL engine was also run in standalone mode: schema, joined view, all 15,000 validated records and the SQL examples executed without errors; key results matched SQLite. **GitHub Actions verification:** [Run #1](https://github.com/sambram23/trustscope-analytics/actions/runs/53113115265) completed successfully against PostgreSQL 16. All 12 tests passed, including PostgreSQL client/server integration tests. The ETL accepted 15,000 of 15,002 synthetic records and uploaded its quality report.
 
 ## Repository layout
 
