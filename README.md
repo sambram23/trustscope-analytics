@@ -12,51 +12,46 @@ The aim is to support an analyst's investigation, rather than automatically enfo
 
 ### Architecture
 
-```mermaid
-flowchart LR
-    A[Simulated report export] --> B[Python and pandas ETL]
-    B --> C[Validation and rejected-record report]
-    B --> D[(PostgreSQL or SQLite)]
-    D --> E[SQL joined view and analytical queries]
-    E --> F[Streamlit and Plotly]
-    F --> G[Operations and quality dashboards]
-    F --> H[Signals and case exploration]
+```text
+Synthetic CSV export
+        |
+        v
+Python / pandas ETL
+   |             |
+   v             v
+Validation    Rejected records (JSON)
+   |
+   v
+PostgreSQL / SQLite
+   |
+   v
+SQL views and analytics
+   |
+   v
+Streamlit + Plotly
+   |
+   +--> Operations & quality
+   +--> Signals & case explorer
 ```
 
 ### Data model
 
-```mermaid
-erDiagram
-    CASES ||--o| REVIEWS : receives
-    REVIEWS ||--o| AUDITS : sampled_for
-    REVIEWS ||--o| APPEALS : may_receive
-    CASES {
-      integer case_id PK
-      timestamp reported_at
-      date report_day
-      text policy
-      text language
-      text priority
-      integer sla_hours
-    }
-    REVIEWS {
-      integer case_id PK,FK
-      timestamp reviewed_at
-      real queue_hours
-      text decision
-      text reviewer_team
-    }
-    AUDITS {
-      integer case_id PK,FK
-      text audit_decision
-      date audit_day
-    }
-    APPEALS {
-      integer case_id PK,FK
-      timestamp filed_at
-      timestamp resolved_at
-      text outcome
-    }
+| Table | Key | Description |
+|---|---|---|
+| `cases` | `case_id` (PK) | Report time, policy, language, priority and SLA |
+| `reviews` | `case_id` (PK, FK) | Review time, decision, queue duration and team |
+| `audits` | `case_id` (PK, FK) | Reference decision and audit date |
+| `appeals` | `case_id` (PK, FK) | Filing time, resolution time and outcome |
+
+**Relationships:** A case can have zero or one review. A completed review can have zero or one audit and zero or one appeal. The foreign keys prevent orphan records.
+
+```text
+CASES (1)
+    |
+    +--> REVIEWS (0..1)
+             |
+             +--> AUDITS (0..1)
+             +--> APPEALS (0..1)
 ```
 
 ## Features
